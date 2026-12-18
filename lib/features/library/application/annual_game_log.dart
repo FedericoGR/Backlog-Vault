@@ -116,20 +116,22 @@ class AnnualGameLogState {
           };
         }).toList();
 
-    result.sort((a, b) {
-      final aGroup = _completionGroup(a);
-      final bGroup = _completionGroup(b);
-      if (aGroup != bGroup) return aGroup.compareTo(bGroup);
-      if (aGroup == 0) {
-        final date = b.completedAt!.compareTo(a.completedAt!);
-        if (date != 0) return date;
-      }
-      final aTitle = (a.sortTitle ?? a.title).toLowerCase();
-      final bTitle = (b.sortTitle ?? b.title).toLowerCase();
-      final title = aTitle.compareTo(bTitle);
-      return title != 0 ? title : a.libraryEntryId.compareTo(b.libraryEntryId);
-    });
+    result.sort(compareAnnualRows);
     return result;
+  }
+
+  static int compareAnnualRows(LibraryGameRow a, LibraryGameRow b) {
+    final aGroup = _completionGroup(a);
+    final bGroup = _completionGroup(b);
+    if (aGroup != bGroup) return aGroup.compareTo(bGroup);
+    if (aGroup == 0) {
+      final date = b.completedAt!.compareTo(a.completedAt!);
+      if (date != 0) return date;
+    }
+    final aTitle = (a.sortTitle ?? a.title).toLowerCase();
+    final bTitle = (b.sortTitle ?? b.title).toLowerCase();
+    final title = aTitle.compareTo(bTitle);
+    return title != 0 ? title : a.libraryEntryId.compareTo(b.libraryEntryId);
   }
 
   static int _completionGroup(LibraryGameRow row) =>

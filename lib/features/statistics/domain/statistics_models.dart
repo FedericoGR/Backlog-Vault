@@ -4,7 +4,7 @@ import '../../library/domain/library_game_row.dart';
 class LibraryStatistics {
   const LibraryStatistics({
     required this.year,
-    required this.totalGames,
+    required this.personalRecords,
     required this.completedCount,
     required this.totalHours,
     required this.averageRating,
@@ -13,7 +13,8 @@ class LibraryStatistics {
   });
 
   final int year;
-  final int totalGames;
+  final List<LibraryGameRow> personalRecords;
+  int get totalGames => personalRecords.length;
   final int completedCount;
 
   /// Null means no hours were entered; an explicit zero remains zero.

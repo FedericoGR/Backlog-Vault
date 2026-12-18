@@ -404,6 +404,95 @@
   "logFilterUnrated": "Unrated",
   "logClearFilters": "Clear filters",
   "logFilteredEmpty": "No games match these filters.",
+  "recapView": "View Recap",
+  "recapTitle": "Recap {year}",
+  "@recapTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "recapFormat": "Format",
+  "recapHorizontal": "Horizontal",
+  "recapVertical": "Vertical",
+  "recapStory": "Story",
+  "recapPreview": "Preview",
+  "recapGames": "{count, plural, =1{1 game} other{{count} games}}",
+  "@recapGames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapFinished": "{count} finished",
+  "@recapFinished": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapImages": "{count, plural, =1{1 image} other{{count} images}}",
+  "@recapImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapPage": "Page {page} of {total}",
+  "@recapPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recapPrevious": "Previous page",
+  "recapNext": "Next page",
+  "recapSave": "Save image",
+  "recapSaveAll": "Save all pages",
+  "recapCopy": "Copy image",
+  "recapShare": "Share",
+  "recapShareAll": "Share all pages",
+  "recapCurrent": "Current page",
+  "recapSaved": "Image saved",
+  "recapSavedAll": "All images saved",
+  "recapCopied": "Image copied",
+  "recapOpened": "Share sheet opened",
+  "recapGenerating": "Generating image",
+  "recapProgress": "Preparing image {page} of {total}",
+  "@recapProgress": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recapPartial": "Saved {done} of {total} images. Export interrupted.",
+  "@recapPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recapRenderError": "Could not generate the image.",
+  "recapFitError": "A title or statistic does not fit. Try another format.",
+  "recapSaveError": "Could not save the image.",
+  "recapCopyError": "Could not copy the image.",
+  "recapShareError": "Could not open the share sheet.",
   "statisticsFinished": "Finished",
   "statisticsUnavailable": "No data",
   "statisticsEmptyYear": "No games this year",

@@ -2538,6 +2538,192 @@ abstract class AppLocalizations {
   /// **'No games match these filters.'**
   String get logFilteredEmpty;
 
+  /// No description provided for @recapView.
+  ///
+  /// In en, this message translates to:
+  /// **'View Recap'**
+  String get recapView;
+
+  /// No description provided for @recapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recap {year}'**
+  String recapTitle(int year);
+
+  /// No description provided for @recapFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get recapFormat;
+
+  /// No description provided for @recapHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal'**
+  String get recapHorizontal;
+
+  /// No description provided for @recapVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical'**
+  String get recapVertical;
+
+  /// No description provided for @recapStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get recapStory;
+
+  /// No description provided for @recapPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get recapPreview;
+
+  /// No description provided for @recapGames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 game} other{{count} games}}'**
+  String recapGames(int count);
+
+  /// No description provided for @recapFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} finished'**
+  String recapFinished(int count);
+
+  /// No description provided for @recapImages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 image} other{{count} images}}'**
+  String recapImages(int count);
+
+  /// No description provided for @recapPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String recapPage(int page, int total);
+
+  /// No description provided for @recapPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get recapPrevious;
+
+  /// No description provided for @recapNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get recapNext;
+
+  /// No description provided for @recapSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save image'**
+  String get recapSave;
+
+  /// No description provided for @recapSaveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all pages'**
+  String get recapSaveAll;
+
+  /// No description provided for @recapCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy image'**
+  String get recapCopy;
+
+  /// No description provided for @recapShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get recapShare;
+
+  /// No description provided for @recapShareAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Share all pages'**
+  String get recapShareAll;
+
+  /// No description provided for @recapCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current page'**
+  String get recapCurrent;
+
+  /// No description provided for @recapSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved'**
+  String get recapSaved;
+
+  /// No description provided for @recapSavedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All images saved'**
+  String get recapSavedAll;
+
+  /// No description provided for @recapCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Image copied'**
+  String get recapCopied;
+
+  /// No description provided for @recapOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Share sheet opened'**
+  String get recapOpened;
+
+  /// No description provided for @recapGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating image'**
+  String get recapGenerating;
+
+  /// No description provided for @recapProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing image {page} of {total}'**
+  String recapProgress(int page, int total);
+
+  /// No description provided for @recapPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {done} of {total} images. Export interrupted.'**
+  String recapPartial(int done, int total);
+
+  /// No description provided for @recapRenderError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not generate the image.'**
+  String get recapRenderError;
+
+  /// No description provided for @recapFitError.
+  ///
+  /// In en, this message translates to:
+  /// **'A title or statistic does not fit. Try another format.'**
+  String get recapFitError;
+
+  /// No description provided for @recapSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the image.'**
+  String get recapSaveError;
+
+  /// No description provided for @recapCopyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy the image.'**
+  String get recapCopyError;
+
+  /// No description provided for @recapShareError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the share sheet.'**
+  String get recapShareError;
+
   /// No description provided for @statisticsFinished.
   ///
   /// In en, this message translates to:

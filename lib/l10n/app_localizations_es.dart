@@ -1363,6 +1363,132 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay juegos que coincidan con estos filtros.';
 
   @override
+  String get recapView => 'Ver Recap';
+
+  @override
+  String recapTitle(int year) {
+    return 'Recap $year';
+  }
+
+  @override
+  String get recapFormat => 'Formato';
+
+  @override
+  String get recapHorizontal => 'Horizontal';
+
+  @override
+  String get recapVertical => 'Vertical';
+
+  @override
+  String get recapStory => 'Historia';
+
+  @override
+  String get recapPreview => 'Vista previa';
+
+  @override
+  String recapGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos',
+      one: '1 juego',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recapFinished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count terminados',
+      one: '1 terminado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recapImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imágenes',
+      one: '1 imagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recapPage(int page, int total) {
+    return 'Página $page de $total';
+  }
+
+  @override
+  String get recapPrevious => 'Página anterior';
+
+  @override
+  String get recapNext => 'Página siguiente';
+
+  @override
+  String get recapSave => 'Guardar imagen';
+
+  @override
+  String get recapSaveAll => 'Guardar todas las páginas';
+
+  @override
+  String get recapCopy => 'Copiar imagen';
+
+  @override
+  String get recapShare => 'Compartir';
+
+  @override
+  String get recapShareAll => 'Compartir todas las páginas';
+
+  @override
+  String get recapCurrent => 'Página actual';
+
+  @override
+  String get recapSaved => 'Imagen guardada';
+
+  @override
+  String get recapSavedAll => 'Se guardaron todas las imágenes';
+
+  @override
+  String get recapCopied => 'Imagen copiada';
+
+  @override
+  String get recapOpened => 'Se abrió el selector para compartir';
+
+  @override
+  String get recapGenerating => 'Generando imagen';
+
+  @override
+  String recapProgress(int page, int total) {
+    return 'Preparando imagen $page de $total';
+  }
+
+  @override
+  String recapPartial(int done, int total) {
+    return 'Se guardaron $done de $total imágenes. Se interrumpió la exportación.';
+  }
+
+  @override
+  String get recapRenderError => 'No se pudo generar la imagen.';
+
+  @override
+  String get recapFitError =>
+      'Un título o indicador no entra completo. Probá con otro formato.';
+
+  @override
+  String get recapSaveError => 'No se pudo guardar la imagen.';
+
+  @override
+  String get recapCopyError => 'No se pudo copiar la imagen.';
+
+  @override
+  String get recapShareError => 'No se pudo abrir el selector para compartir.';
+
+  @override
   String get statisticsFinished => 'Terminados';
 
   @override

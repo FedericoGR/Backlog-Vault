@@ -404,6 +404,95 @@
   "logFilterUnrated": "Sin puntaje",
   "logClearFilters": "Limpiar filtros",
   "logFilteredEmpty": "No hay juegos que coincidan con estos filtros.",
+  "recapView": "Ver Recap",
+  "recapTitle": "Recap {year}",
+  "@recapTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "recapFormat": "Formato",
+  "recapHorizontal": "Horizontal",
+  "recapVertical": "Vertical",
+  "recapStory": "Historia",
+  "recapPreview": "Vista previa",
+  "recapGames": "{count, plural, =1{1 juego} other{{count} juegos}}",
+  "@recapGames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapFinished": "{count, plural, =1{1 terminado} other{{count} terminados}}",
+  "@recapFinished": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapImages": "{count, plural, =1{1 imagen} other{{count} imágenes}}",
+  "@recapImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapPage": "Página {page} de {total}",
+  "@recapPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recapPrevious": "Página anterior",
+  "recapNext": "Página siguiente",
+  "recapSave": "Guardar imagen",
+  "recapSaveAll": "Guardar todas las páginas",
+  "recapCopy": "Copiar imagen",
+  "recapShare": "Compartir",
+  "recapShareAll": "Compartir todas las páginas",
+  "recapCurrent": "Página actual",
+  "recapSaved": "Imagen guardada",
+  "recapSavedAll": "Se guardaron todas las imágenes",
+  "recapCopied": "Imagen copiada",
+  "recapOpened": "Se abrió el selector para compartir",
+  "recapGenerating": "Generando imagen",
+  "recapProgress": "Preparando imagen {page} de {total}",
+  "@recapProgress": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recapPartial": "Se guardaron {done} de {total} imágenes. Se interrumpió la exportación.",
+  "@recapPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recapRenderError": "No se pudo generar la imagen.",
+  "recapFitError": "Un título o indicador no entra completo. Probá con otro formato.",
+  "recapSaveError": "No se pudo guardar la imagen.",
+  "recapCopyError": "No se pudo copiar la imagen.",
+  "recapShareError": "No se pudo abrir el selector para compartir.",
   "statisticsFinished": "Terminados",
   "statisticsUnavailable": "Sin datos",
   "statisticsEmptyYear": "Sin juegos en este año",

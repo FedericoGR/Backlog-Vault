@@ -1,9 +1,34 @@
 import 'package:backlog_vault/features/library/domain/library_game_row.dart';
 import 'package:backlog_vault/features/statistics/application/library_statistics_calculator.dart';
+import 'package:backlog_vault/features/library/application/annual_game_log.dart';
 import 'package:test/test.dart';
 
 void main() {
   const calculator = LibraryStatisticsCalculator();
+  test(
+    'annual snapshot retains unique records, including undated and unfinished',
+    () {
+      final rows = [
+        row('z', year: 2026),
+        row('d', year: 2026, completed: true, date: DateTime(2026, 2)),
+        row('a', year: 2026, completed: true),
+        row('b', year: 2026, completed: true, date: DateTime(2026, 2)),
+      ];
+      final stats = calculator.calculate(
+        rows: [...rows, rows.first, row('absent'), row('old', year: 2025)],
+        year: 2026,
+      );
+      expect(stats.personalRecords, rows);
+      expect(() => stats.personalRecords.clear(), throwsUnsupportedError);
+      final sorted =
+          stats.personalRecords.toList()
+            ..sort(AnnualGameLogState.compareAnnualRows);
+      expect(sorted, const AnnualGameLogState(year: 2026).visibleRows(rows));
+      expect(sorted.map((r) => r.title), ['b', 'd', 'a', 'z']);
+      rows.clear();
+      expect(stats.totalGames, 4);
+    },
+  );
   test(
     'played year scopes all personal KPIs, independent of completion and catalog dates',
     () {

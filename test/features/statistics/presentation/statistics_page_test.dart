@@ -6,6 +6,7 @@ import 'package:backlog_vault/features/library/application/library_providers.dar
 import 'package:backlog_vault/features/library/domain/library_game_row.dart';
 import 'package:backlog_vault/features/statistics/presentation/statistics_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,6 +41,71 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets(
+    'recap follows the selected year, disables empty years and closes on Escape',
+    (tester) async {
+      await open(tester, _rows, width: 390);
+      await tester.tap(find.byKey(const ValueKey('statistics-previous-year')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ver Recap'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.text('Recap 2025'), findsOneWidget);
+      expect(find.byTooltip('Página siguiente'), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('Recap 2025'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('statistics-previous-year')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.ancestor(
+                of: find.text('Ver Recap'),
+                matching: find.bySubtype<OutlinedButton>(),
+              ),
+            )
+            .onPressed,
+        isNull,
+      );
+    },
+  );
+
+  for (final fail in [true, false]) {
+    testWidgets('Recap disabled for unavailable records, load error=$fail', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            libraryRowsProvider.overrideWith(
+              (ref) =>
+                  fail
+                      ? Stream.error(Exception('private'))
+                      : const Stream.empty(),
+            ),
+          ],
+          child: MaterialApp(
+            theme: buildBacklogVaultDarkTheme(),
+            home: const StatisticsPage(),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.ancestor(
+                of: find.text('Ver Recap'),
+                matching: find.bySubtype<OutlinedButton>(),
+              ),
+            )
+            .onPressed,
+        isNull,
+      );
+      expect(find.textContaining('private'), findsNothing);
+    });
+  }
   String kpi(WidgetTester tester, String key) =>
       tester.widget<Text>(find.byKey(ValueKey('statistics-$key'))).data!;
 

@@ -16,6 +16,7 @@ import '../../library/domain/library_game_row.dart';
 
 import '../application/statistics_providers.dart';
 import '../domain/statistics_models.dart';
+import '../recap/recap_dialog.dart';
 import '../../library/presentation/widgets/library_catalog_widgets.dart';
 
 /// Read-only annual statistics from each game's personal record.
@@ -40,6 +41,13 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
     final l10n = context.l10n;
     final rows = ref.watch(libraryRowsProvider);
     final currentYear = ref.watch(annualLogClockProvider).now().year;
+    final items = rows.value;
+    final stats =
+        items == null
+            ? null
+            : ref
+                .watch(libraryStatisticsCalculatorProvider)
+                .calculate(rows: items, year: _selectedYear);
     final years =
         {
             currentYear,
@@ -66,62 +74,80 @@ class _StatisticsPageState extends ConsumerState<StatisticsPage> {
                   ).textTheme.labelLarge?.copyWith(letterSpacing: 1.6),
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      key: const ValueKey('statistics-previous-year'),
-                      tooltip: l10n.logPreviousYear,
-                      onPressed:
-                          _selectedYear <= 1
-                              ? null
-                              : () => setState(() => _selectedYear--),
-                      icon: const Icon(Icons.chevron_left),
-                    ),
-                    SizedBox(
-                      width: 132,
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<int>(
-                          key: const ValueKey('statistics-year'),
-                          value: _selectedYear,
-                          isExpanded: true,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
-                          items: [
-                            for (final year in years)
-                              DropdownMenuItem(
-                                value: year,
-                                child: Text('$year'),
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    runSpacing: BvSpacing.xs,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            key: const ValueKey('statistics-previous-year'),
+                            tooltip: l10n.logPreviousYear,
+                            onPressed:
+                                _selectedYear <= 1
+                                    ? null
+                                    : () => setState(() => _selectedYear--),
+                            icon: const Icon(Icons.chevron_left),
+                          ),
+                          SizedBox(
+                            width: 132,
+                            child: DropdownButtonHideUnderline(
+                              child: DropdownButton<int>(
+                                key: const ValueKey('statistics-year'),
+                                value: _selectedYear,
+                                isExpanded: true,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                                items: [
+                                  for (final year in years)
+                                    DropdownMenuItem(
+                                      value: year,
+                                      child: Text('$year'),
+                                    ),
+                                ],
+                                onChanged: (year) {
+                                  if (year != null) {
+                                    setState(() => _selectedYear = year);
+                                  }
+                                },
                               ),
-                          ],
-                          onChanged: (year) {
-                            if (year != null) {
-                              setState(() => _selectedYear = year);
-                            }
-                          },
-                        ),
+                            ),
+                          ),
+                          IconButton(
+                            key: const ValueKey('statistics-next-year'),
+                            tooltip: l10n.logNextYear,
+                            onPressed:
+                                _selectedYear >= 9999
+                                    ? null
+                                    : () => setState(() => _selectedYear++),
+                            icon: const Icon(Icons.chevron_right),
+                          ),
+                        ],
                       ),
-                    ),
-                    IconButton(
-                      key: const ValueKey('statistics-next-year'),
-                      tooltip: l10n.logNextYear,
-                      onPressed:
-                          _selectedYear >= 9999
-                              ? null
-                              : () => setState(() => _selectedYear++),
-                      icon: const Icon(Icons.chevron_right),
-                    ),
-                  ],
+                      OutlinedButton.icon(
+                        onPressed:
+                            rows.isLoading ||
+                                    rows.hasError ||
+                                    stats == null ||
+                                    stats.totalGames == 0
+                                ? null
+                                : () => showRecap(context, stats),
+                        icon: const Icon(Icons.collections_outlined, size: 18),
+                        label: Text(l10n.recapView),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: BvSpacing.md),
                 Expanded(
                   child: rows.when(
-                    data:
-                        (items) => _AnnualStatistics(
-                          stats: ref
-                              .watch(libraryStatisticsCalculatorProvider)
-                              .calculate(rows: items, year: _selectedYear),
-                        ),
+                    data: (_) => _AnnualStatistics(stats: stats!),
                     loading:
                         () => BvLoadingState(
                           label: l10n.statisticsLibraryLoading,

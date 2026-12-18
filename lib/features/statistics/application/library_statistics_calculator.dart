@@ -50,7 +50,7 @@ class LibraryStatisticsCalculator {
         });
     return LibraryStatistics(
       year: year,
-      totalGames: personalRecords.length,
+      personalRecords: List.unmodifiable(personalRecords),
       completedCount: personalRecords.where((row) => row.isCompleted).length,
       totalHours: hours.isEmpty ? null : hours.reduce((a, b) => a + b),
       averageRating:

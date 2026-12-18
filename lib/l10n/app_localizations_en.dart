@@ -1358,6 +1358,126 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logFilteredEmpty => 'No games match these filters.';
 
   @override
+  String get recapView => 'View Recap';
+
+  @override
+  String recapTitle(int year) {
+    return 'Recap $year';
+  }
+
+  @override
+  String get recapFormat => 'Format';
+
+  @override
+  String get recapHorizontal => 'Horizontal';
+
+  @override
+  String get recapVertical => 'Vertical';
+
+  @override
+  String get recapStory => 'Story';
+
+  @override
+  String get recapPreview => 'Preview';
+
+  @override
+  String recapGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games',
+      one: '1 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recapFinished(int count) {
+    return '$count finished';
+  }
+
+  @override
+  String recapImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images',
+      one: '1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recapPage(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get recapPrevious => 'Previous page';
+
+  @override
+  String get recapNext => 'Next page';
+
+  @override
+  String get recapSave => 'Save image';
+
+  @override
+  String get recapSaveAll => 'Save all pages';
+
+  @override
+  String get recapCopy => 'Copy image';
+
+  @override
+  String get recapShare => 'Share';
+
+  @override
+  String get recapShareAll => 'Share all pages';
+
+  @override
+  String get recapCurrent => 'Current page';
+
+  @override
+  String get recapSaved => 'Image saved';
+
+  @override
+  String get recapSavedAll => 'All images saved';
+
+  @override
+  String get recapCopied => 'Image copied';
+
+  @override
+  String get recapOpened => 'Share sheet opened';
+
+  @override
+  String get recapGenerating => 'Generating image';
+
+  @override
+  String recapProgress(int page, int total) {
+    return 'Preparing image $page of $total';
+  }
+
+  @override
+  String recapPartial(int done, int total) {
+    return 'Saved $done of $total images. Export interrupted.';
+  }
+
+  @override
+  String get recapRenderError => 'Could not generate the image.';
+
+  @override
+  String get recapFitError =>
+      'A title or statistic does not fit. Try another format.';
+
+  @override
+  String get recapSaveError => 'Could not save the image.';
+
+  @override
+  String get recapCopyError => 'Could not copy the image.';
+
+  @override
+  String get recapShareError => 'Could not open the share sheet.';
+
+  @override
   String get statisticsFinished => 'Finished';
 
   @override
